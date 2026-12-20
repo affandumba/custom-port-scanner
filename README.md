@@ -3,6 +3,8 @@
 A secure, networked port scanner built using **raw Python sockets** with **Mutual TLS (mTLS)** authentication, concurrent scanning, banner grabbing, and service detection.
 
 > **Computer Networks Mini Project — B.Tech CSE**
+>
+> Only scan machines you own or have permission to test.
 
 ---
 
@@ -46,7 +48,6 @@ custom-port-scanner/
 ├── scanner.py            # Core scanning engine (sequential + concurrent)
 ├── service_detector.py   # Port → service name mapping + banner grabbing
 ├── utils.py              # Shared helpers (validation, formatting, file saving)
-├── tls_setup.py          # SSL context builders
 ├── generate_cert.py      # Generates CA, server, and client certificates (mTLS)
 ├── performance_eval.py   # Benchmarks sequential vs concurrent scanning
 ├── performance_report.html  # Auto-generated HTML performance report
@@ -213,7 +214,7 @@ Mode                (sequential/concurrent): concurrent
 | `affan` | `pass123` |
 | `manoj` | `pass456` |
 
-> 📝 Credentials can be changed in `VALID_USERS` dictionary in `server.py`
+> 📝 These are demo accounts. Change them in the `VALID_USERS` dictionary in `server.py` before using the scanner anywhere real.
 
 ---
 
@@ -232,10 +233,10 @@ This runs 3 tests and generates `performance_report.html`:
 | Test 2 | Thread count scaling (1 to 200 threads) |
 | Test 3 | Port range size scaling (50 to 1000 ports) |
 
-**Results:**
-- Sequential scan (200 ports): ~60s
-- Concurrent scan (200 ports): ~0.6s
-- **Speedup: ~92x faster with concurrent mode**
+**Results** (from `performance_report.html`, 0.3 s timeout per port):
+- Sequential scan (200 ports): 60.77 s
+- Concurrent scan (200 ports, 100 threads): 0.71 s
+- **Speedup: about 86x with concurrent mode**
 
 ---
 
